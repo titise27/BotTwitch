@@ -1,0 +1,27 @@
+# Fichiers d'environnement
+.env
+
+# Fichiers de cache Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Fichiers de logs
+*.log
+
+# Fichiers temporaires
+*.tmp
+*.swp
+
+# Données sensibles locales
+data.json
+
+# Dossiers IDE
+.vscode/
+.idea/
+
+# Autres fichiers générés
+*.egg-info/
+dist/
+build/
