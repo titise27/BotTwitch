@@ -255,24 +255,25 @@ async def envoyer_guide_tuto():
         save_data(data)
 
 # -------------------
+# -------------------
 # REGLEMENT
 # -------------------
-reglement_texte = (
-     ・Règlement du serveur Discord
+reglement_texte = """
+Règlement du serveur Discord
 
-Bienvenue sur le serveur Titise Arena, le QG communautaire de Titise95 ! 
-Ici, on chill, on rigole, on discute — mais toujours dans le respect. Merci de lire et suivre les règles ci-dessous 
+Bienvenue sur le serveur Titise Arena, le QG communautaire de Titise95 !
+Ici, on chill, on rigole, on discute — mais toujours dans le respect. Merci de lire et suivre les règles ci-dessous
 
 ---
 
- ・Règles générales
+Règles générales
 
 Respect & bienveillance
 ✦ Aucune insulte, moquerie, discrimination ou harcèlement ne sera toléré.
-✦ Soyez cool les uns avec les autres 
+✦ Soyez cool les uns avec les autres
 
 Pas de contenu NSFW
-✦ Contenu sexuel, choquant, gore ou violent interdit — même en MP via le serveur. 
+✦ Contenu sexuel, choquant, gore ou violent interdit — même en MP via le serveur.
 
 Pas de spam ni de flood
 ✦ Pas de messages en boucle, MAJ abusives, emojis ou bots en excès.
@@ -285,7 +286,7 @@ Langage correct
 
 ---
 
- ・Comportement attendu
+Comportement attendu
 
 Soyez mature & responsable
 ✦ Pas de drama inutile. Faites preuve de bon sens.
@@ -301,19 +302,19 @@ Pseudo & avatar corrects
 
 ---
 
- ・Canaux vocaux
+Canaux vocaux
 
 Micro propre
-✦ Pas de cris, bruits parasites, musique forte. Push-to-talk recommandé 
+✦ Pas de cris, bruits parasites, musique forte. Push-to-talk recommandé
 
 Bonne ambiance
-✦ Pas de rage, clash, ou attitude toxique. On reste chill 
+✦ Pas de rage, clash, ou attitude toxique. On reste chill
 
 ---
 
- ・Streams de Titise95
+Streams de Titise95
 
- Pas de spoil !
+Pas de spoil !
 ✦ Utilisez ||balises spoiler|| si besoin.
 
 Pas de backseat gaming
@@ -327,33 +328,36 @@ Comportement clean en live
 
 ---
 
- ・Sanctions
+Sanctions
 
- Avertissement oral
- Mute temporaire
- Kick
- Ban définitif
+Avertissement oral
+Mute temporaire
+Kick
+Ban définitif
 
 Les sanctions sont appliquées selon la gravité et à la discrétion du staff.
 
 ---
 
- ・Besoin d’aide ? Une question ?
+Besoin d’aide ? Une question ?
 
-Contacte un modo en MP ou utilise le salon #・contact-staff
-On est là pour toi 
+Contacte un modo en MP ou utilise le salon #contact-staff
+On est là pour toi
 
 ---
 
- Merci d’avoir lu le règlement !
+Merci d’avoir lu le règlement !
 En restant sur Titise Arena, tu acceptes ces règles.
 
- Clique sur J'accepte ci-dessous pour accéder au serveur.
- Tu pourras ensuite lier ton compte Twitch pour recevoir le rôle Follower si tu suis la chaîne !
+Clique sur J'accepte ci-dessous pour accéder au serveur.
+Tu pourras ensuite lier ton compte Twitch pour recevoir le rôle Follower si tu suis la chaîne !
 
 — L’équipe Titise Arena
-)
+"""
 
+# -------------------
+# VIEW DU REGLEMENT
+# -------------------
 class ReglementView(ui.View):
     def __init__(self, client_id, redirect_uri):
         super().__init__(timeout=None)
@@ -365,8 +369,13 @@ class ReglementView(ui.View):
         role = interaction.guild.get_role(MEMBRE_ROLE_ID)
         if role and role not in interaction.user.roles:
             await interaction.user.add_roles(role)
-        q = urlencode({"client_id": self.client_id, "redirect_uri": self.redirect_uri,
-                       "response_type": "code", "scope": "user:read:email", "state": str(interaction.user.id)})
+        q = urlencode({
+            "client_id": self.client_id,
+            "redirect_uri": self.redirect_uri,
+            "response_type": "code",
+            "scope": "user:read:email",
+            "state": str(interaction.user.id)
+        })
         url = f"https://id.twitch.tv/oauth2/authorize?{q}"
         await interaction.response.send_message(f"✅ Règlement accepté !\n🔗 {url}", ephemeral=True)
 
@@ -378,6 +387,7 @@ async def reglement(ctx: commands.Context):
     msg = await ctx.send(embed=embed, view=view)
     data["reglement_message_id"] = msg.id
     save_data(data)
+
 
 # -------------------
 # SQUAD MODALS & BUTTONS

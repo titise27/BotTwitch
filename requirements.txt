@@ -1,9 +1,5 @@
 discord.py==2.3.2
 python-dotenv
-<<<<<<< HEAD
 aiohttp
 fastapi
 uvicorn
-=======
-aiohttp
->>>>>>> de74c09 (✅ Fix: Token moved to environment variable)
